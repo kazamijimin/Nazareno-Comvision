@@ -2,14 +2,14 @@ export const course = {
   code: 'CSST106',
   title: 'Perception and Computer Vision',
   section: 'BSCS-4A',
-  student: 'Ross Cedric Nazareno',
+  student: 'Ross Cedric B. Nazareno',
   term: '1st Semester',
   academicYear: '2026-2027',
   instructor: 'Jeremy Reyes',
 };
 
 export const members = [
-  { name: 'Ross Cedric Nazareno', role: 'Student author', initials: 'RCN', accent: 'lime' },
+  { name: 'Ross Cedric B. Nazareno', role: 'Student author', initials: 'RCBN', accent: 'lime' },
 ];
 
 export const labs = [
