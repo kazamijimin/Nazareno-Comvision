@@ -258,41 +258,5 @@ cv2.destroyAllWindows()`,
     references: [],
     sourceNote: 'The source filename contains the typo Segmetation and the document body labels the exercise as No. 6. The UI uses the clean sequence title Image Segmentation.',
   },
-  {
-    id: '8', number: '08', title: 'Color Spaces and Channel Analysis', theme: 'Extension · Color', weeks: 'Extension study', accent: 'teal',
-    description: 'Separate RGB and HSV channels to see how color encoding changes image analysis.', sourceFile: 'Extension activity 08', sourcePath: '', sourcePdfPath: '',
-    objective: 'Compare RGB and HSV representations and inspect how color channels can help isolate objects or regions.',
-    background: 'RGB stores additive red, green, and blue components. HSV describes hue, saturation, and value, which can make color-based selection easier when illumination changes moderately.',
-    materials: ['Python', 'OpenCV', 'NumPy', 'A color image with distinct regions'], prerequisites: ['Loading and displaying images', 'Basic channel indexing'],
-    steps: ['Load a color image and inspect its dimensions.', 'Split the image into red, green, and blue channels.', 'Convert the image from BGR to HSV.', 'Display hue, saturation, and value separately.', 'Create a color range mask and compare it with an RGB threshold.', 'Record where each representation succeeds or fails.'],
-    code: `import cv2\nimport numpy as np\n\nimage = cv2.imread('input.jpg')\nhsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)\nlower = np.array([35, 50, 40])\nupper = np.array([85, 255, 255])\nmask = cv2.inRange(hsv, lower, upper)\nresult = cv2.bitwise_and(image, image, mask=mask)\ncv2.imshow('Color selection', result)\ncv2.waitKey(0)`,
-    questions: ['How do RGB and HSV describe color differently?', 'Why can HSV be useful for color thresholding?', 'What happens to a hue-based mask under different lighting?'],
-    deliverables: ['RGB and HSV channel visualizations', 'A color-selection mask', 'A short comparison of false positives and missed pixels'], references: [],
-    sourceNote: 'Added extension activity. It is not one of the seven supplied CSST106 laboratory documents.'
-  },
-  {
-    id: '9', number: '09', title: 'Spatial Filtering and Image Kernels', theme: 'Extension · Filtering', weeks: 'Extension study', accent: 'blue',
-    description: 'Apply neighborhood kernels to smooth noise, sharpen detail, and observe spatial frequency.', sourceFile: 'Extension activity 09', sourcePath: '', sourcePdfPath: '',
-    objective: 'Use convolutional filters to compare smoothing and sharpening effects and explain the role of a kernel.',
-    background: 'A spatial filter calculates each output pixel from a neighborhood around the corresponding input pixel. Kernel weights determine which local patterns are preserved, reduced, or emphasized.',
-    materials: ['Python', 'OpenCV', 'NumPy', 'A noisy or textured test image'], prerequisites: ['Image arrays and pixel coordinates', 'Grayscale conversion'],
-    steps: ['Load an image and optionally add controlled noise.', 'Apply a 3 × 3 averaging filter.', 'Compare it with Gaussian and median blur.', 'Apply a sharpening kernel to the original.', 'Inspect how filter size and kernel weights affect fine detail.', 'Record noise reduction and detail loss for each result.'],
-    code: `import cv2\nimport numpy as np\n\nimage = cv2.imread('input.jpg')\nblurred = cv2.GaussianBlur(image, (5, 5), 0)\nkernel = np.array([[0, -1, 0], [-1, 5, -1], [0, -1, 0]])\nsharpened = cv2.filter2D(image, -1, kernel)\ncv2.imshow('Blurred', blurred)\ncv2.imshow('Sharpened', sharpened)\ncv2.waitKey(0)`,
-    questions: ['How does kernel size affect smoothing?', 'Which filter reduced the chosen noise while preserving edges?', 'Why can sharpening amplify noise?'],
-    deliverables: ['Side-by-side filter outputs', 'Kernel values used', 'Observations about noise, edges, and detail'], references: [],
-    sourceNote: 'Added extension activity. It is not one of the seven supplied CSST106 laboratory documents.'
-  },
-  {
-    id: '10', number: '10', title: 'Thresholding and Morphological Cleanup', theme: 'Extension · Segmentation', weeks: 'Extension study', accent: 'amber',
-    description: 'Build binary masks with global and adaptive thresholds, then refine their shapes.', sourceFile: 'Extension activity 10', sourcePath: '', sourcePdfPath: '',
-    objective: 'Compare thresholding strategies and use morphological operations to remove small artifacts or close gaps.',
-    background: 'Thresholding maps pixel intensity to a binary decision. Erosion and dilation update a foreground mask according to a structuring element; opening and closing combine these operations to clean segmented shapes.',
-    materials: ['Python', 'OpenCV', 'NumPy', 'An image with uneven lighting or small foreground objects'], prerequisites: ['Grayscale images', 'Binary masks and thresholding'],
-    steps: ['Convert the input to grayscale.', 'Create a global binary mask and an Otsu mask.', 'Create an adaptive threshold mask for uneven illumination.', 'Apply opening to remove isolated specks.', 'Apply closing to fill small holes or gaps.', 'Compare masks and note which details were removed or preserved.'],
-    code: `import cv2\n\nimage = cv2.imread('input.jpg', cv2.IMREAD_GRAYSCALE)\n_, mask = cv2.threshold(image, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)\nkernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))\nopened = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)\ncleaned = cv2.morphologyEx(opened, cv2.MORPH_CLOSE, kernel)\ncv2.imshow('Cleaned mask', cleaned)\ncv2.waitKey(0)`,
-    questions: ['When does adaptive thresholding work better than a global threshold?', 'How do opening and closing change foreground regions?', 'Which kernel shape and size fit the objects in your image?'],
-    deliverables: ['Global, Otsu, and adaptive masks', 'Morphological output comparison', 'Notes on lost or repaired image details'], references: [],
-    sourceNote: 'Added extension activity. It extends topics introduced in the supplied Image Segmentation brief.'
-  },
 
 ];

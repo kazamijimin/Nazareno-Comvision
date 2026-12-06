@@ -1,8 +1,8 @@
 # Nazareno Comvision
 
-A redesigned CSST106 computer-vision lab notebook based on the public [kazamijimin/comvision](https://github.com/kazamijimin/comvision) repository.
+A responsive CSST106 computer-vision notebook for Ross Cedric Nazareno. It presents the seven supplied, answered lab activities from the `kazamijimin/comvision` source set.
 
-The seven supplied PDF and editable DOCX briefs are included under `public/labs/` and linked from their activity pages:
+## Activities
 
 1. Image Manipulation
 2. Sobel and Canny Edge Detection
@@ -12,11 +12,7 @@ The seven supplied PDF and editable DOCX briefs are included under `public/labs/
 6. YOLOv11 Object Detection
 7. Image Segmentation
 
-Original source notes retain title, numbering, and compatibility discrepancies found in the supplied documents. Three additional activities are labeled as extensions and have no supplied source brief:
-
-8. Color Spaces and Channel Analysis
-9. Spatial Filtering and Image Kernels
-10. Thresholding and Morphological Cleanup
+Each activity page shows the report summary, recorded results, answered questions, and conclusion. It preserves caveats where the report says a dataset/model run or result is unverified. User-provided DOCX versions are included under `public/labs/`; reference PDFs are retained from the public source repository.
 
 ## Run locally
 
@@ -25,4 +21,4 @@ npm install
 npm run dev
 ```
 
-Build the static site with `npm run build`. It uses Vite and does not require a backend.
+Build the static site with `npm run build`.
