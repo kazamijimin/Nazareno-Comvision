@@ -1,17 +1,28 @@
 # Nazareno Comvision
 
-A responsive computer vision portfolio and interactive image laboratory.
+A redesigned CSST106 computer-vision lab notebook based on the public [kazamijimin/comvision](https://github.com/kazamijimin/comvision) repository.
 
-## Run it
+The seven supplied PDF and editable DOCX briefs are included under `public/labs/` and linked from their activity pages:
 
-Open `index.html` in a modern browser, or serve this folder with any static web server. No build step or package install is required.
+1. Image Manipulation
+2. Sobel and Canny Edge Detection
+3. Histogram Equalization and Contrast Adjustment
+4. SURF Feature Detection and Matching
+5. PCA Facial Recognition / Eigenfaces
+6. YOLOv11 Object Detection
+7. Image Segmentation
 
-## What's inside
+Original source notes retain title, numbering, and compatibility discrepancies found in the supplied documents. Three additional activities are labeled as extensions and have no supplied source brief:
 
-- Ten study entries covering image foundations, image operations, shape analysis, and pattern recognition.
-- Searchable activity index and chapter navigation.
-- An interactive canvas with grayscale, threshold, edge-map, and color-quantization transforms.
-- Local image upload for experimenting with your own pictures. Images are processed in the browser and are not sent to a server.
-- Responsive layout, keyboard focus styles, and reduced-motion support.
+8. Color Spaces and Channel Analysis
+9. Spatial Filtering and Image Kernels
+10. Thresholding and Morphological Cleanup
 
-The activities are a proposed expanded curriculum. The source portfolio's original activity titles were not available during this first pass.
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Build the static site with `npm run build`. It uses Vite and does not require a backend.

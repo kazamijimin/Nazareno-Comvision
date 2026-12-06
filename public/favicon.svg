@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>ComVision logo</title>
+  <rect width="64" height="64" rx="14" fill="#101a22"/>
+  <path d="M16 13h32v38H16z" fill="none" stroke="#d8f45b" stroke-width="3" transform="rotate(-8 32 32)"/>
+  <path d="M23 43V32h5v11zm8 0V24h5v19zm8 0V17h5v26z" fill="#d8f45b" transform="rotate(-8 32 32)"/>
+  <text x="32" y="57" fill="#f7f4ec" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" text-anchor="middle">CV</text>
+</svg>
