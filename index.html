@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8e9e2">
+  <meta name="description" content="Nazareno Comvision — a hands-on computer vision lab notebook.">
+  <title>Nazareno Comvision — Image Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" aria-label="Portfolio navigation">
+      <a class="brand" href="#top" aria-label="Nazareno Comvision home"><span class="brand-mark">N<span>·</span></span><span>COMVISION<br><small>FIELD NOTES / 2026</small></span></a>
+      <div class="rail-caption">Explore the lab</div>
+      <nav class="lesson-nav" id="lesson-nav" aria-label="Activities"></nav>
+      <div class="rail-bottom"><span class="status-dot"></span><span>IMAGE SYSTEMS<br><b>IN ACTIVE STUDY</b></span><span class="orbit" aria-hidden="true">◉</span></div>
+    </aside>
+
+    <main id="top">
+      <header class="topbar"><div class="crumb"><span>PORTFOLIO</span><i>/</i><span>COMPUTER VISION</span></div><a class="top-link" href="#activities">Browse activities <span aria-hidden="true">↘</span></a></header>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy"><div class="hero-kicker"><span class="live-pulse"></span> A STUDENT'S IMAGE LABORATORY</div><h1 id="hero-title">Teaching pixels<br>to <em>tell a story.</em></h1><p>A working notebook on how computers see: from raw image signals to the shapes and patterns hiding inside them.</p><div class="hero-actions"><a class="primary-button" href="#workspace">Open the image bench <span>↗</span></a><span class="hero-note">10 STUDIES · 4 CHAPTERS</span></div></div>
+        <div class="hero-art" aria-label="Illustration of an image signal being examined through a lens"><div class="art-top"><span>OPTICAL BENCH / 01</span><span>FIG. A—01</span></div><div class="scan-frame"><div class="scan-image"><img src="assets/sample-scene.svg" alt="Abstract specimen landscape with a tree, hills and a signal grid" id="hero-specimen"></div><div class="scan-crosshair" aria-hidden="true"></div><span class="scan-tag tag-a">RGB / 3 CHANNELS</span><span class="scan-tag tag-b">PIXEL FIELD 640 × 420</span></div><div class="art-bottom"><span>INPUT SIGNAL</span><span class="signal-line"></span><span>→</span><span>INTERPRETATION</span></div></div>
+        <div class="hero-index" aria-hidden="true">FIG 01—10</div>
+      </section>
+
+      <section class="workspace" id="workspace" aria-labelledby="bench-title">
+        <div class="section-heading"><div><span class="section-number">01 / INTERACTIVE BENCH</span><h2 id="bench-title">See what the algorithm sees.</h2></div><span class="bench-state"><span class="status-dot"></span> LIVE CANVAS</span></div>
+        <div class="bench-layout">
+          <div class="bench-image-wrap"><div class="bench-image-head"><span id="canvas-label">SPECIMEN 001 / ORIGINAL</span><button id="reset-button" type="button" class="text-button">Reset view <span>↺</span></button></div><div class="canvas-stage"><canvas id="image-canvas" width="800" height="520" aria-label="Processed image preview"></canvas><div class="canvas-empty" id="canvas-empty" hidden></div></div><div class="bench-image-foot"><span id="pixel-readout">RGB · 8 BIT · 3 CHANNELS</span><label class="upload-button" for="image-upload">Load your image <span>＋</span></label><input id="image-upload" type="file" accept="image/*" hidden></div></div>
+          <div class="bench-controls"><div class="control-title"><span>TRANSFORM</span><span class="control-glyph">⌁</span></div><label class="field-label" for="transform-select">Choose a process</label><select id="transform-select"><option value="original">Original image</option><option value="grayscale">Grayscale conversion</option><option value="threshold">Binary threshold</option><option value="edges">Edge map</option><option value="posterize">Color quantization</option></select><div class="range-control"><div class="range-row"><label for="intensity-range">Intensity</label><output id="intensity-value" for="intensity-range">50%</output></div><input id="intensity-range" type="range" min="0" max="100" value="50"><div class="range-scale"><span>0</span><span>50</span><span>100</span></div></div><div class="readout"><span class="readout-dot"></span><span id="process-readout">Waiting for a transform</span></div><p class="control-hint">Try each transform, then adjust its intensity. Upload a photo to explore your own pixels.</p></div>
+        </div>
+      </section>
+
+      <section class="activities" id="activities" aria-labelledby="activities-title"><div class="section-heading"><div><span class="section-number">02 / STUDY INDEX</span><h2 id="activities-title">Activities in the notebook.</h2></div><div class="activity-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="activity-search" placeholder="Find a study" aria-label="Search activities"></label><button id="all-filter" class="filter-button active" type="button">All studies <span id="activity-count">10</span></button></div></div><div class="activity-list" id="activity-list"></div></section>
+
+      <section class="about-strip"><div class="about-mark" aria-hidden="true">N·</div><div><span class="section-number">ABOUT THIS PORTFOLIO</span><p>Built by <strong>Nazareno</strong> as a growing record of experiments, observations, and the small decisions that help machines make sense of images.</p></div><a href="#activities" class="about-link" aria-label="Explore activities">Explore studies <span>↗</span></a></section>
+      <footer><span>NAZARENO COMVISION</span><span>LEARNING TO LOOK CLOSER · 2026</span><a href="#top">BACK TO TOP ↑</a></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+
